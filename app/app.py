@@ -20,6 +20,10 @@ def create_app():
             version="1.0.0",
             status="running",
         )
+    @application.get("/version")
+    def version():
+        """Возвращает текущую версию приложения."""
+        return jsonify(version="1.1.0")
 
     return application
 
